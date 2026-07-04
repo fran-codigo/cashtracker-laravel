@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
@@ -18,6 +19,9 @@ Route::post("/auth/register", [RegisterController::class, "store"])->name(
 );
 
 Route::get("/auth/login", [LoginController::class, "index"])->name("login");
+Route::post("/auth/login", [LoginController::class, "store"])->name(
+    "login.store",
+);
 
 Route::get("/email/verify/{id}/{hash}", function (
     EmailVerificationRequest $request,
@@ -38,6 +42,16 @@ Route::get("/email/verify", function () {
 })
     ->middleware("auth")
     ->name("verification.notice");
+
+Route::post("/email/verification-notification", function (Request $request) {
+    $request->user()->sendEmailVerificationNotification();
+    return back()->with(
+        "success",
+        "Se ha enviado un nuevo correo de confirmación",
+    );
+})
+    ->middleware(["auth", "throttle:2,1"])
+    ->name("verification.send");
 
 Route::get("/dashboard", function () {
     return view("dashboard");

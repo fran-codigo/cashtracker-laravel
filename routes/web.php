@@ -5,6 +5,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\LogoutController;
 
 Route::get("/", function () {
     return view("welcome");
@@ -21,6 +22,10 @@ Route::post("/auth/register", [RegisterController::class, "store"])->name(
 Route::get("/auth/login", [LoginController::class, "index"])->name("login");
 Route::post("/auth/login", [LoginController::class, "store"])->name(
     "login.store",
+);
+
+Route::post("/auth/logout", [LogoutController::class, "store"])->name(
+    "logout.store",
 );
 
 Route::get("/email/verify/{id}/{hash}", function (

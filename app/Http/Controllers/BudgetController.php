@@ -2,17 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\BudgetRequest;
 use App\Models\Budget;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Attributes\Controllers\Middleware;
+
+#[Middleware("auth")]
+#[Middleware("verified")]
 
 class BudgetController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+
     public function index()
     {
-        //
+        return view("dashboard");
     }
 
     /**
@@ -20,15 +23,16 @@ class BudgetController extends Controller
      */
     public function create()
     {
-        //
+        return view("budgets.create");
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(BudgetRequest $request)
     {
-        //
+        $data = $request->validated();
+        dd($data);
     }
 
     /**

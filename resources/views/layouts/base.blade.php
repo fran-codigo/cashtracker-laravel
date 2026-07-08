@@ -41,6 +41,12 @@
         </div>
     </header>
 
+    @if (session('success'))
+        <div class="max-w-5xl mx-auto">
+            <x-alert type="success" :message="session('success')" />
+        </div>
+    @endif
+
     @yield('contents')
 </body>
 

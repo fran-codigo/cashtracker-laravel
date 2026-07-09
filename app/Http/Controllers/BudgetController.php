@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\BudgetRequest;
 use App\Models\Budget;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
@@ -14,6 +15,7 @@ use Illuminate\Support\Facades\Auth;
 
 class BudgetController extends Controller
 {
+    use SoftDeletes;
 
     public function index()
     {
@@ -24,17 +26,11 @@ class BudgetController extends Controller
         ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
         return view("budgets.create");
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(BudgetRequest $request)
     {
 
@@ -72,11 +68,13 @@ class BudgetController extends Controller
             ->with("success", "Presupuesto actualizado correctamente");
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+    #[Authorize("delete", 'budget')]
     public function destroy(Budget $budget)
     {
-        //
+        $budget->delete();
+
+        return redirect()
+            ->route("dashboard")
+            ->with("success", "Presupuesto eliminado correctamente");
     }
 }

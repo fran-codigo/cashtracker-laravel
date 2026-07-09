@@ -74,4 +74,7 @@ Route::prefix("dashboard")->group(function () {
 
     Route::put("/budgets/{budget}", [BudgetController::class, "update"])
         ->name("budgets.update");
+
+    Route::delete("/budgets/{budget}", [BudgetController::class, "destroy"])
+        ->name("budgets.destroy");
 });

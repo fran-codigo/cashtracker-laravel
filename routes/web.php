@@ -69,6 +69,9 @@ Route::prefix("dashboard")->group(function () {
     Route::post("/budgets", [BudgetController::class, "store"])
         ->name("budgets.store");
 
+    Route::get("/budgets/{budget}", [BudgetController::class, "show"])
+        ->name("budgets.show");
+
     Route::get("/budgets/{budget}/edit", [BudgetController::class, "edit"])
         ->name("budgets.edit");
 

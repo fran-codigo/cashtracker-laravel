@@ -41,12 +41,9 @@ class BudgetController extends Controller
             ->with("success", "Presupuesto creado correctamente");
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Budget $budget)
     {
-        //
+        
     }
 
 

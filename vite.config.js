@@ -3,7 +3,7 @@ import laravel from 'laravel-vite-plugin';
 import { bunny } from 'laravel-vite-plugin/fonts';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import inertia from '@inertiajs/vite-plugin';
+import inertia from '@inertiajs/vite';
 
 export default defineConfig({
     plugins: [

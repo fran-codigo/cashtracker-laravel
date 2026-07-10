@@ -7,6 +7,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\BudgetController;
+use App\Http\Controllers\ExpenseController;
 
 Route::get("/", function () {
     return view("welcome");
@@ -80,4 +81,7 @@ Route::prefix("dashboard")->group(function () {
 
     Route::delete("/budgets/{budget}", [BudgetController::class, "destroy"])
         ->name("budgets.destroy");
+
+    Route::post("/budgets/{budget}/expenses", [ExpenseController::class, "store"])
+        ->name("expenses.store");
 });

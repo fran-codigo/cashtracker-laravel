@@ -5,10 +5,12 @@ import {
     DialogTitle,
 } from "@headlessui/react";
 import { useExpenseModalStore } from "@/stores/expense-modal-store";
+import ExpenseForm from "./ExpenseForm";
 
 export default function ExpenseModal() {
     const open = useExpenseModalStore((state) => state.open);
     const closeModal = useExpenseModalStore((state) => state.closeModal);
+    
     return (
         <div>
             <Dialog open={open} onClose={closeModal} className="relative z-10">
@@ -30,7 +32,7 @@ export default function ExpenseModal() {
                                 Nuevo Gasto
                             </DialogTitle>
 
-                            {/* Formulario aquí */}
+                            <ExpenseForm />
                         </DialogPanel>
                     </div>
                 </div>

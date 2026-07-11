@@ -7,9 +7,12 @@
 
     <title>{{ config('app.name', 'Cashtracker') }} - @yield('title')</title>
 
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=PT+Sans:wght@400;700&display=swap"
+        rel="stylesheet">
 
-    @fonts
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <!-- Styles / Scripts -->
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))

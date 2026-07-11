@@ -5,16 +5,24 @@ import AmountDisplay from "@/Components/AmountDisplay";
 import ExpenseModal from "@/Components/ExpenseModal";
 import { useExpenseModalStore } from "@/stores/expense-modal-store";
 import { Category } from "@/types/category";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { formatCurrency, formatDate } from "@/utils";
+import ProgressBar from "@/Components/ProgressBar";
 
 type Props = {
     budget: Budget;
+    spent: string;
     categories: Category[];
 };
 
-export default function Show({ budget, categories }: Props) {
+export default function Show({ budget, categories, spent }: Props) {
     const { flash } = usePage().props;
+
+    useEffect(() => {
+        if (flash.success) {
+            toast.success(flash.success);
+        }
+    }, [flash]);
 
     const openCreateModal = useExpenseModalStore(
         (state) => state.openCreateModal,
@@ -22,11 +30,18 @@ export default function Show({ budget, categories }: Props) {
     useExpenseModalStore.getState().setBudget(budget);
     useExpenseModalStore.getState().setCategories(categories);
 
+    const remaining = parseFloat(budget.amount) - parseFloat(spent);
+    const percentageUsed = Math.round(
+        (parseFloat(spent) / parseFloat(budget.amount)) * 100,
+    ).toFixed(2);
+    const [progress, setProgress] = useState(0);
+
     useEffect(() => {
-        if (flash.success) {
-            toast.success(flash.success);
-        }
-    }, [flash]);
+        const timeout = setTimeout(() => {
+            setProgress(+percentageUsed);
+        }, 500);
+        return () => clearTimeout(timeout);
+    }, [percentageUsed]);
 
     return (
         <>
@@ -52,13 +67,14 @@ export default function Show({ budget, categories }: Props) {
             </section>
 
             <main className="grid grid-cols-1 md:grid-cols-2 items-center gap-20 mt-10">
+                <ProgressBar percentageUsed={progress} />
                 <div className="space-y-5">
                     <AmountDisplay
                         label={`Presupuesto: `}
                         amount={+budget.amount}
                     />
-                    <AmountDisplay label={`Gastado: `} amount={0} />
-                    <AmountDisplay label={`Restante: `} amount={0} />
+                    <AmountDisplay label={`Gastado: `} amount={+spent} />
+                    <AmountDisplay label={`Restante: `} amount={remaining} />
                 </div>
             </main>
 

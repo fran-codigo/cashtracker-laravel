@@ -29,8 +29,6 @@ export default function Show({ budget, categories, spent }: Props) {
     const openCreateModal = useExpenseModalStore(
         (state) => state.openCreateModal,
     );
-    useExpenseModalStore.getState().setBudget(budget);
-    useExpenseModalStore.getState().setCategories(categories);
 
     const remaining = parseFloat(budget.amount) - parseFloat(spent);
     const percentageUsed = Math.round(
@@ -44,6 +42,11 @@ export default function Show({ budget, categories, spent }: Props) {
         }, 500);
         return () => clearTimeout(timeout);
     }, [percentageUsed]);
+
+    useEffect(() => {
+        useExpenseModalStore.getState().setBudget(budget);
+        useExpenseModalStore.getState().setCategories(categories);
+    }, [budget, categories]);
 
     return (
         <>

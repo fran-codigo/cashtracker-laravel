@@ -33,8 +33,10 @@ class BudgetChatController extends Controller
         }
 
         return $agent->stream($prompt,
-        provider: "openrouter",
-        model: "poolside/laguna-xs-2.1:free",
+        // provider: "openrouter",
+        // model: "poolside/laguna-xs-2.1:free",
+        provider: "groq",
+        model: "openai/gpt-oss-20b",
         // model: "google/gemma-4-26b-a4b-it:free",
         // model: "qwen/qwen3-next-80b-a3b-instruct:free",
         )->usingVercelDataProtocol();

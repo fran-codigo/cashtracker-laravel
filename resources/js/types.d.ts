@@ -1,4 +1,4 @@
-import "@inertiajs/core"
+import "@inertiajs/core";
 
 declare module "@inertiajs/core" {
     export interface InertiaConfig {
@@ -6,7 +6,12 @@ declare module "@inertiajs/core" {
             flash: {
                 success?: string;
                 error?: string;
-            }
-        }
+            };
+            user: {
+                id: number;
+                name: string;
+                email: string;
+            };
+        };
     }
 }

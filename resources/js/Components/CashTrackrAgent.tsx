@@ -197,7 +197,7 @@ export default function CashTrackrAgent({ budgetId, name }: Props) {
                         className="flex-1 mt-5 bg-purple-950 hover:bg-purple-800 p-3 rounded-lg text-white font-bold text-xl cursor-pointer disabled:opacity-20"
                         disabled={isBusy || !input.trim()}
                     >
-                        {status === "streaming" ? "Pensndo..." : "Consultar"}
+                        {status === "streaming" ? "Pensando..." : "Consultar"}
                     </button>
                     <button
                         type="button"
